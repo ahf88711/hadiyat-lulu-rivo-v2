@@ -1,0 +1,11 @@
+{
+  "name": "هدية لولو وريفو",
+  "short_name": "لولو وريفو",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#dff7ff",
+  "theme_color": "#7857d6",
+  "icons": [{"src":"assets/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#7857d6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>هدية لولو وريفو</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" aria-live="polite">
+    <section id="title-screen" class="screen title-screen active" aria-labelledby="game-title">
+      <div class="sky-decor" aria-hidden="true">
+        <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+        <span class="star s1">✦</span><span class="star s2">✦</span><span class="star s3">✦</span>
+      </div>
+      <div class="hero-card">
+        <div class="gift-mark" aria-hidden="true"><span>✦</span></div>
+        <p class="eyebrow">مغامرة عربية مرِحة</p>
+        <h1 id="game-title"><span>هدية</span><strong>لولو وريفو</strong></h1>
+        <p class="subtitle">ستة عوالم مليئة بالنجوم والأسرار!</p>
+        <button id="start-button" class="primary-button big-button" type="button">ابدأ <span>←</span></button>
+      </div>
+      <button class="sound-button global-sound" type="button" aria-label="كتم الصوت">🔊</button>
+    </section>
+
+    <section id="player-screen" class="screen menu-screen" aria-labelledby="player-title">
+      <header class="menu-header">
+        <button class="icon-button back-to-title" type="button" aria-label="رجوع">→</button>
+        <div><p>الخطوة الأولى</p><h2 id="player-title">اختر اسم اللاعب</h2></div>
+        <button class="sound-button" type="button" aria-label="كتم الصوت">🔊</button>
+      </header>
+      <div id="player-grid" class="player-grid" role="radiogroup" aria-label="أسماء اللاعبين"></div>
+      <div class="selection-footer">
+        <p id="selection-hint">اختر بطاقتك لبدء المغامرة</p>
+        <button id="adventure-button" class="primary-button" type="button" disabled>ابدأ المغامرة <span>←</span></button>
+      </div>
+    </section>
+
+    <section id="level-screen" class="screen menu-screen" aria-labelledby="level-title">
+      <header class="menu-header">
+        <button id="change-player-button" class="icon-button" type="button" aria-label="تغيير اللاعب">👤</button>
+        <div><p id="welcome-player">أهلاً!</p><h2 id="level-title">اختر المرحلة</h2></div>
+        <button class="sound-button" type="button" aria-label="كتم الصوت">🔊</button>
+      </header>
+      <div id="level-grid" class="level-grid"></div>
+      <div class="progress-card"><div><span>تقدّم المغامرة</span><strong id="progress-text">٠ / ٦</strong></div><div class="progress-track"><span id="progress-fill"></span></div></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen" aria-label="اللعبة">
+      <canvas id="game-canvas" tabindex="0" aria-label="عالم اللعبة"></canvas>
+      <div id="hud" class="hud" dir="rtl">
+        <div class="hud-pill player-pill"><span class="hud-avatar">★</span><span id="hud-player">اللاعب</span></div>
+        <div class="hud-stats">
+          <span>✦ <b id="hud-stars">٠</b></span>
+          <span>النقاط <b id="hud-score">٠</b></span>
+          <span>م <b id="hud-level">١</b></span>
+          <span class="hearts" id="hud-hearts">♥♥♥</span>
+        </div>
+        <div class="hud-actions">
+          <button id="game-sound-button" class="mini-button sound-button" type="button" aria-label="كتم الصوت">🔊</button>
+          <button id="pause-button" class="mini-button" type="button" aria-label="إيقاف مؤقت">Ⅱ</button>
+        </div>
+      </div>
+      <div id="level-banner" class="level-banner"><small>المرحلة ١</small><strong>حديقة البدايات</strong></div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="touch-controls" class="touch-controls" dir="ltr" aria-label="أزرار التحكم">
+        <div class="move-controls">
+          <button class="control-button" data-control="left" type="button" aria-label="يسار">◀</button>
+          <button class="control-button" data-control="right" type="button" aria-label="يمين">▶</button>
+        </div>
+        <button class="control-button jump-button" data-control="jump" type="button" aria-label="قفز"><span>↑</span><small>اقفز</small></button>
+      </div>
+    </section>
+
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <div id="modal-icon" class="modal-icon">✦</div>
+        <p id="modal-kicker"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-message"></p>
+        <div id="modal-stats" class="modal-stats"></div>
+        <div id="modal-actions" class="modal-actions"></div>
+      </div>
+    </div>
+  </main>
+  <noscript>تحتاج اللعبة إلى JavaScript للعمل.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
